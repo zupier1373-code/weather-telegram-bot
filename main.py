@@ -25,6 +25,9 @@ async def receive_location(update, context):
                                     f"Latitude: {latitude}\n"
                                     f"Longitude: {longitude}"
     )
+async def receive_city(update, context):
+    city = update.message.text
+    await update.message.reply_text(f"شهر انتخابی شما : {city} ")
 location_button = KeyboardButton(
     text="ارسال موقعیت من 📍",
     request_location=True
@@ -41,5 +44,5 @@ reply_keyboard = ReplyKeyboardMarkup(
 application.add_handler(CommandHandler("start", start  ))
 application.add_handler(CommandHandler("help", help_command))
 application.add_handler(MessageHandler(filters.LOCATION, receive_location))
-
+application.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, receive_city))
 application.run_polling()
